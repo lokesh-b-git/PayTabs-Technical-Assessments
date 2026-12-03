@@ -1,0 +1,475 @@
+{
+	"info": {
+		"_postman_id": "c1f7a40b-789a-4c22-b98a-2e4a8b792341",
+		"name": "Transaction Processing Engine",
+		"description": "Comprehensive Postman test collection for the GoLang Transaction Processing Engine assessment.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "A. Successful Withdrawal",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Response code is 00 and transaction is successful\", function () {",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData.code).to.eql(\"00\");",
+							"    pm.expect(jsonData.message).to.eql(\"Transaction successful\");",
+							"    pm.expect(jsonData.balance).to.be.a(\"number\");",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"cardNumber\": \"4532750012345678\",\n  \"pin\": \"1234\",\n  \"type\": \"withdraw\",\n  \"amount\": 100\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/transaction",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"transaction"
+					]
+				},
+				"description": "Executes a successful withdrawal on an active card with matching PIN and sufficient balance."
+			},
+			"response": []
+		},
+		{
+			"name": "B. Successful Top-Up",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Response code is 00 and balance is increased\", function () {",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData.code).to.eql(\"00\");",
+							"    pm.expect(jsonData.message).to.eql(\"Transaction successful\");",
+							"    pm.expect(jsonData.balance).to.be.a(\"number\");",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"cardNumber\": \"4532750012345678\",\n  \"pin\": \"1234\",\n  \"type\": \"topup\",\n  \"amount\": 200\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/transaction",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"transaction"
+					]
+				},
+				"description": "Executes a successful top-up on an active card with matching PIN and valid positive amount."
+			},
+			"response": []
+		},
+		{
+			"name": "C. Invalid Card",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 400\", function () {",
+							"    pm.response.to.have.status(400);",
+							"});",
+							"",
+							"pm.test(\"Response code is 05 (Invalid card)\", function () {",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData.code).to.eql(\"05\");",
+							"    pm.expect(jsonData.message).to.eql(\"Invalid card\");",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"cardNumber\": \"9999999999999999\",\n  \"pin\": \"1234\",\n  \"type\": \"withdraw\",\n  \"amount\": 100\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/transaction",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"transaction"
+					]
+				},
+				"description": "Fails at Step 3 validation when the provided card number does not exist in memory storage."
+			},
+			"response": []
+		},
+		{
+			"name": "D. Invalid PIN",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 400\", function () {",
+							"    pm.response.to.have.status(400);",
+							"});",
+							"",
+							"pm.test(\"Response code is 06 (Invalid PIN)\", function () {",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData.code).to.eql(\"06\");",
+							"    pm.expect(jsonData.message).to.eql(\"Invalid PIN\");",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"cardNumber\": \"4532750012345678\",\n  \"pin\": \"0000\",\n  \"type\": \"withdraw\",\n  \"amount\": 100\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/transaction",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"transaction"
+					]
+				},
+				"description": "Fails at Step 5 validation when the PIN does not match the stored SHA-256 hash."
+			},
+			"response": []
+		},
+		{
+			"name": "E. Blocked Card",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 400\", function () {",
+							"    pm.response.to.have.status(400);",
+							"});",
+							"",
+							"pm.test(\"Response code is 05 (Invalid card / blocked)\", function () {",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData.code).to.eql(\"05\");",
+							"    pm.expect(jsonData.message).to.eql(\"Invalid card\");",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"cardNumber\": \"4000123456789010\",\n  \"pin\": \"4321\",\n  \"type\": \"withdraw\",\n  \"amount\": 50\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/transaction",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"transaction"
+					]
+				},
+				"description": "Fails at Step 4 validation when an operation is attempted on a card with status BLOCKED."
+			},
+			"response": []
+		},
+		{
+			"name": "F. Insufficient Balance",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 400\", function () {",
+							"    pm.response.to.have.status(400);",
+							"});",
+							"",
+							"pm.test(\"Response code is 99 (Insufficient balance)\", function () {",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData.code).to.eql(\"99\");",
+							"    pm.expect(jsonData.message).to.eql(\"Insufficient balance\");",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"cardNumber\": \"4532750012345678\",\n  \"pin\": \"1234\",\n  \"type\": \"withdraw\",\n  \"amount\": 999999\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/transaction",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"transaction"
+					]
+				},
+				"description": "Fails at Step 8 validation when a withdrawal request amount exceeds the available balance."
+			},
+			"response": []
+		},
+		{
+			"name": "G. Invalid Transaction Type",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 400\", function () {",
+							"    pm.response.to.have.status(400);",
+							"});",
+							"",
+							"pm.test(\"Response code is 02 (Invalid transaction type)\", function () {",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData.code).to.eql(\"02\");",
+							"    pm.expect(jsonData.message).to.eql(\"Invalid transaction type\");",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"cardNumber\": \"4532750012345678\",\n  \"pin\": \"1234\",\n  \"type\": \"transfer\",\n  \"amount\": 100\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/transaction",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"transaction"
+					]
+				},
+				"description": "Fails at Step 6 validation when an operation type other than 'withdraw' or 'topup' is supplied."
+			},
+			"response": []
+		},
+		{
+			"name": "H. Invalid Amount",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 400\", function () {",
+							"    pm.response.to.have.status(400);",
+							"});",
+							"",
+							"pm.test(\"Response code is 02 (Invalid transaction amount)\", function () {",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData.code).to.eql(\"02\");",
+							"    pm.expect(jsonData.message).to.eql(\"Invalid transaction amount\");",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"cardNumber\": \"4532750012345678\",\n  \"pin\": \"1234\",\n  \"type\": \"withdraw\",\n  \"amount\": -50\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/transaction",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"transaction"
+					]
+				},
+				"description": "Fails at Step 7 validation when the requested amount is zero, negative, or not a positive finite number."
+			},
+			"response": []
+		},
+		{
+			"name": "I. Check Card Balance",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Response code is 00 and returns current balance\", function () {",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData.code).to.eql(\"00\");",
+							"    pm.expect(jsonData.cardNumber).to.eql(\"4532750012345678\");",
+							"    pm.expect(jsonData.balance).to.be.a(\"number\");",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/card/balance/4532750012345678",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"card",
+						"balance",
+						"4532750012345678"
+					]
+				},
+				"description": "Retrieves the current available balance for card 4532750012345678."
+			},
+			"response": []
+		},
+		{
+			"name": "J. View Transaction History",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Returns an array of transactions\", function () {",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData).to.be.an(\"array\");",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/card/transactions/4532750012345678",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"card",
+						"transactions",
+						"4532750012345678"
+					]
+				},
+				"description": "Retrieves the transaction history array for card 4532750012345678. Returns empty array if no transactions exist."
+			},
+			"response": []
+		}
+	]
+}

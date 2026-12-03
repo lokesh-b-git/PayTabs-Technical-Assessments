@@ -1,0 +1,19 @@
+$kind: http-request
+description: Retrieves the current available balance for card 4532750012345678.
+url: "{{baseUrl}}/api/card/balance/4532750012345678"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Response code is 00 and returns current balance", function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.code).to.eql("00");
+          pm.expect(jsonData.cardNumber).to.eql("4532750012345678");
+          pm.expect(jsonData.balance).to.be.a("number");
+      });
+    language: text/javascript
+order: 9000

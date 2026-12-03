@@ -1,0 +1,29 @@
+$kind: http-request
+description: Fails at Step 5 validation when the PIN does not match the stored SHA-256 hash.
+url: "{{baseUrl}}/api/transaction"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "cardNumber": "4532750012345678",
+      "pin": "0000",
+      "type": "withdraw",
+      "amount": 100
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 400", function () {
+          pm.response.to.have.status(400);
+      });
+
+      pm.test("Response code is 06 (Invalid PIN)", function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.code).to.eql("06");
+          pm.expect(jsonData.message).to.eql("Invalid PIN");
+      });
+    language: text/javascript
+order: 4000

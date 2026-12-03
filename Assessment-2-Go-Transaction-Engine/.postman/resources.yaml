@@ -1,0 +1,11 @@
+# Use this workspace to collaborate
+workspace:
+  id: 169ce088-f479-4c42-816d-1888afc6323b
+
+localResources:
+  collections:
+    - ../Transaction_Processing_Engine.postman_collection.json
+
+cloudResources:
+  collections:
+    ../postman/collections/Transaction Processing Engine: 6b81955c-3a43-4a67-9d2f-e93700820350

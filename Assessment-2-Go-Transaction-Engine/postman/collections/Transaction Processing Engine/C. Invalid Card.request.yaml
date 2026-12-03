@@ -1,0 +1,29 @@
+$kind: http-request
+description: Fails at Step 3 validation when the provided card number does not exist in memory storage.
+url: "{{baseUrl}}/api/transaction"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "cardNumber": "9999999999999999",
+      "pin": "1234",
+      "type": "withdraw",
+      "amount": 100
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 400", function () {
+          pm.response.to.have.status(400);
+      });
+
+      pm.test("Response code is 05 (Invalid card)", function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.code).to.eql("05");
+          pm.expect(jsonData.message).to.eql("Invalid card");
+      });
+    language: text/javascript
+order: 3000

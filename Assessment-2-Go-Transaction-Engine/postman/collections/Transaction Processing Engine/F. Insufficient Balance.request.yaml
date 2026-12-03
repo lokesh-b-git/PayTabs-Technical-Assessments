@@ -1,0 +1,29 @@
+$kind: http-request
+description: Fails at Step 8 validation when a withdrawal request amount exceeds the available balance.
+url: "{{baseUrl}}/api/transaction"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "cardNumber": "4532750012345678",
+      "pin": "1234",
+      "type": "withdraw",
+      "amount": 999999
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 400", function () {
+          pm.response.to.have.status(400);
+      });
+
+      pm.test("Response code is 99 (Insufficient balance)", function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.code).to.eql("99");
+          pm.expect(jsonData.message).to.eql("Insufficient balance");
+      });
+    language: text/javascript
+order: 6000

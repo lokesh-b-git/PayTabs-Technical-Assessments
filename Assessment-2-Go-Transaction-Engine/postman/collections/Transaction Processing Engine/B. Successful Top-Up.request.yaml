@@ -1,0 +1,30 @@
+$kind: http-request
+description: Executes a successful top-up on an active card with matching PIN and valid positive amount.
+url: "{{baseUrl}}/api/transaction"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "cardNumber": "4532750012345678",
+      "pin": "1234",
+      "type": "topup",
+      "amount": 200
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Response code is 00 and balance is increased", function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.code).to.eql("00");
+          pm.expect(jsonData.message).to.eql("Transaction successful");
+          pm.expect(jsonData.balance).to.be.a("number");
+      });
+    language: text/javascript
+order: 2000

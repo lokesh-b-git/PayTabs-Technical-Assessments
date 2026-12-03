@@ -1,0 +1,29 @@
+$kind: http-request
+description: Fails at Step 7 validation when the requested amount is zero, negative, or not a positive finite number.
+url: "{{baseUrl}}/api/transaction"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "cardNumber": "4532750012345678",
+      "pin": "1234",
+      "type": "withdraw",
+      "amount": -50
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 400", function () {
+          pm.response.to.have.status(400);
+      });
+
+      pm.test("Response code is 02 (Invalid transaction amount)", function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.code).to.eql("02");
+          pm.expect(jsonData.message).to.eql("Invalid transaction amount");
+      });
+    language: text/javascript
+order: 8000
