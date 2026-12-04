@@ -1,0 +1,13 @@
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0   1428   0      0   0      0      0      0                              0  0   1428   0      0   0      0      0      0                              0  0   1428   0      0   0      0      0      0                              0
+HTTP/1.1 200 OK
+Server: nginx/1.28.3 (Ubuntu)
+Date: Fri, 04 Dec 2026 04:24:15 GMT
+Content-Type: text/html
+Content-Length: 1428
+Last-Modified: Fri, 04 Dec 2026 03:20:54 GMT
+Connection: keep-alive
+ETag: "6b123196-594"
+Accept-Ranges: bytes
+

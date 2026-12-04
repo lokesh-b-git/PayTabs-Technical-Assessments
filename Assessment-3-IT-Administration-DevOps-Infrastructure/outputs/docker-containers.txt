@@ -1,0 +1,2 @@
+CONTAINER ID   IMAGE     COMMAND                  CREATED              STATUS              PORTS                    NAMES
+7879b21d6457   nginx     "/docker-entrypoint.…"   About a minute ago   Up About a minute   127.0.0.1:8080->80/tcp   nginx

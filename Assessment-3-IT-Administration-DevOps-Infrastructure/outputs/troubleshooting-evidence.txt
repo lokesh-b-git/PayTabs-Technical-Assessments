@@ -1,0 +1,36 @@
+PROBLEM: Website unavailable when Nginx was stopped.
+INVESTIGATION: curl failed; systemctl showed inactive (dead); port 80 had no listener.
+ROOT CAUSE: Nginx service was stopped.
+RESOLUTION: sudo systemctl start nginx
+
+FINAL VALIDATION:
+active
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0   1428   0      0   0      0      0      0                              0  0   1428   0      0   0      0      0      0                              0  0   1428   0      0   0      0      0      0                              0
+HTTP/1.1 200 OK
+Server: nginx/1.28.3 (Ubuntu)
+Date: Fri, 04 Dec 2026 04:40:21 GMT
+Content-Type: text/html
+Content-Length: 1428
+Last-Modified: Fri, 04 Dec 2026 03:20:54 GMT
+Connection: keep-alive
+ETag: "6b123196-594"
+Accept-Ranges: bytes
+
+Dec 04 03:08:01 DESKTOP-212G6QO systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...
+Dec 04 03:08:03 DESKTOP-212G6QO systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.
+Dec 04 03:08:14 DESKTOP-212G6QO systemd[1]: Stopping nginx.service - A high performance web server and a reverse proxy server...
+Dec 04 03:08:15 DESKTOP-212G6QO systemd[1]: nginx.service: Deactivated successfully.
+Dec 04 03:08:15 DESKTOP-212G6QO systemd[1]: Stopped nginx.service - A high performance web server and a reverse proxy server.
+-- Boot 8068f1d8f9bd48f4bf0ed65ffb9e7901 --
+Dec 04 03:12:14 DESKTOP-212G6QO systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...
+Dec 04 03:12:16 DESKTOP-212G6QO systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.
+Dec 04 03:22:04 DESKTOP-212G6QO systemd[1]: Reloading nginx.service - A high performance web server and a reverse proxy server...
+Dec 04 03:22:04 DESKTOP-212G6QO nginx[1491]: 2026/12/04 03:22:04 [notice] 1491#1491: signal process started
+Dec 04 03:22:04 DESKTOP-212G6QO systemd[1]: Reloaded nginx.service - A high performance web server and a reverse proxy server.
+Dec 04 03:37:48 DESKTOP-212G6QO systemd[1]: Stopping nginx.service - A high performance web server and a reverse proxy server...
+Dec 04 03:37:48 DESKTOP-212G6QO systemd[1]: nginx.service: Deactivated successfully.
+Dec 04 03:37:48 DESKTOP-212G6QO systemd[1]: Stopped nginx.service - A high performance web server and a reverse proxy server.
+Dec 04 03:38:44 DESKTOP-212G6QO systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...
+Dec 04 03:38:44 DESKTOP-212G6QO systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.

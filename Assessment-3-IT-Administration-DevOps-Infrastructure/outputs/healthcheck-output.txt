@@ -1,0 +1,36 @@
+========================================
+       SYSTEM HEALTH CHECK REPORT
+========================================
+
+Hostname: DESKTOP-212G6QO
+Uptime: up 50 minutes
+
+CPU Usage:
+%Cpu(s):  0.0 us,  7.7 sy,  0.0 ni, 90.4 id,  1.9 wa,  0.0 hi,  0.0 si,  0.0 st 
+
+Memory Usage:
+               total        used        free      shared  buff/cache   available
+Mem:           2.8Gi       522Mi       2.1Gi       4.3Mi       282Mi       2.3Gi
+Swap:          1.0Gi          0B       1.0Gi
+
+Disk Usage:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  2.1G  954G   1% /
+
+Top 5 Memory-Consuming Processes:
+    PID COMMAND         %MEM
+   5757 dockerd          3.2
+   5623 containerd       1.7
+    255 unattended-upgr  1.1
+    164 networkd-dispat  1.0
+   4158 prometheus-node  0.6
+
+Service Status:
+nginx                          active
+ssh                            active
+rsyslog                        active
+prometheus-node-exporter       active
+
+========================================
+       HEALTH CHECK COMPLETED
+========================================

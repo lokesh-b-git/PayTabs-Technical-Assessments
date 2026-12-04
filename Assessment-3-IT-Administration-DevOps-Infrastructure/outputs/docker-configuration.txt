@@ -1,0 +1,3 @@
+Image: nginx
+Restart Policy: unless-stopped
+Port Bindings: {"80/tcp":[{"HostIp":"127.0.0.1","HostPort":"8080"}]}

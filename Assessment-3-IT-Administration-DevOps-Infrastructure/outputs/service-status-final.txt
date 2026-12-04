@@ -1,0 +1,8 @@
+===== nginx =====
+active
+===== ssh =====
+active
+===== rsyslog =====
+active
+===== prometheus-node-exporter =====
+active
